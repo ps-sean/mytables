@@ -74,7 +74,7 @@ class InvoiceDay implements ShouldQueue
 
         try{
             // check if today is the billing date and bill
-            if(date('d') == $this->restaurant->billing_date){
+            if(now()->setTimezone('Europe/London')->day == $this->restaurant->billing_date){
                 // invoice for all items
                 $this->restaurant->payday();
             }

@@ -16,4 +16,6 @@ use Illuminate\Support\Facades\Schedule;
 */
 
 Schedule::command('restaurant:invoice')->dailyAt("06:00")
+    ->emailOutputOnFailure('sean@str94.co.uk')
+    ->emailOutputTo('sean@str94.co.uk')
     ->timezone('Europe/London');

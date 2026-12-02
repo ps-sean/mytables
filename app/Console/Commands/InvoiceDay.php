@@ -37,12 +37,9 @@ class InvoiceDay extends Command
      */
     public function handle()
     {
-        // dont start charging until 19th May. Job starts on 20th as we calculate the previous day
-        if(Carbon::parse("2021-05-20")->isPast()){
-            foreach(Restaurant::all() as $restaurant){
-                \App\Jobs\Restaurant\InvoiceDay::dispatch($restaurant);
-                $this->info("Job added for " . $restaurant->name);
-            }
+        foreach(Restaurant::all() as $restaurant){
+            \App\Jobs\Restaurant\InvoiceDay::dispatch($restaurant);
+            $this->info("Job added for " . $restaurant->name);
         }
     }
 }
