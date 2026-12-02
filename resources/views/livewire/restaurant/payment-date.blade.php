@@ -26,7 +26,7 @@
                 {{ __('Saved.') }}
             </x-action-message>
 
-            <x-button wire:loading.attr="disabled">
+            <x-button type="submit" class="bg-red-800 hover:bg-red-700" wire:loading.attr="disabled">
                 {{ __('Save') }}
             </x-button>
         </x-slot>
